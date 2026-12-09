@@ -39,6 +39,8 @@ def send(text):
     urllib.request.urlopen(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data, timeout=30).read()
 
 def main():
+    if os.environ.get("TEST") == "true":
+        send("AKTU.cloud hlídání: zkušební zpráva – při výpadku cloudu sem přijde upozornění."); return
     try: st = json.load(open(STATE))
     except Exception: st = {"down": False}
     err, t = check(), time.time()

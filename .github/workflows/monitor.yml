@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      zkouska:
+        description: "Poslat zkušební zprávu na Telegram"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: monitor
@@ -16,6 +21,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEST: ${{ inputs.zkouska }}
       - name: Uložit stav
         run: |
           git config user.name "aktu-monitor"; git config user.email "monitor@users.noreply.github.com"
